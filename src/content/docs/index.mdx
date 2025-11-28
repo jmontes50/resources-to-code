@@ -1,40 +1,33 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: ¡Bienvenido a tu Aventura de Aprendizaje!
+description: Empieza a construir tus conocimientos con esta guía interactiva.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
+  tagline: ¡Explora estos recursos para aprender a programar! 🚀✨
   image:
     file: ../../assets/houston.webp
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Empezar con VS Code
+      link: /topics/vscode/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
-      variant: minimal
+      variant: primary
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## Next steps
+## Tus Próximos Pasos
 
 <CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
+	<Card title="Configura tu Entorno" icon="laptop">
+		Aprende a instalar y personalizar **Visual Studio Code** para que programar sea un placer.
 	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
+	<Card title="Explora Nuevos Temas" icon="rocket">
+		Descubre guías sencillas y claras diseñadas para que aprendas paso a paso.
 	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
+	<Card title="Personaliza tu Espacio" icon="puzzle">
+		¡Haz que tu editor se vea increíble con temas como Catppuccin y nuevos iconos!
 	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
+	<Card title="Sigue Aprendiendo" icon="open-book">
+		Consulta los recursos adicionales y videos para profundizar en tus conocimientos.
 	</Card>
 </CardGrid>
