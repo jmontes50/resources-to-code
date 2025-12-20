@@ -1,0 +1,191 @@
+---
+title: Laboratorio Git Colaborativo
+description: Aprende a trabajar en equipo con Git, desde los comandos básicos de sincronización hasta el flujo de trabajo con ramas.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+En este laboratorio práctico aprenderás dos metodologías fundamentales para el trabajo en equipo con Git:
+1. **Colaboración Directa:** Sincronización básica usando `pull` y `push`.
+2. **Ramas por Función (Feature Branch):** Desarrollo aislado y ordenado para equipos profesionales.
+
+<aside type="tip">
+  Se recomienda realizar este laboratorio en **duplas**. Un compañero será el **Estudiante 1** (Líder/Creador) y el otro el **Estudiante 2** (Colaborador). Si estás solo, ¡puedes simular ambos roles usando dos carpetas distintas o alternando identidades!
+</aside>
+
+## 🧠 Requisitos Previos
+
+*   Tener **Git** instalado y configurado (`user.name` y `user.email`).
+*   Una cuenta en **GitHub**.
+*   Conocimiento básico de terminal (`cd`, `mkdir`).
+
+---
+
+## 🏗️ Nivel 1: Fundamentos (Pull y Push)
+
+En esta primera parte, ambos trabajarán sobre la rama principal `main`. Aprenderán la importancia de mantener el repositorio sincronizado.
+
+### Paso 1: Configuración del Proyecto
+
+<Tabs>
+  <TabItem label="Estudiante 1" icon="laptop">
+    **Tú iniciarás el proyecto.**
+    
+    <Steps>
+    1. Crea una carpeta para el proyecto y entra en ella:
+       ```bash
+       mkdir git-lab
+       cd git-lab
+       ```
+    2. Inicializa Git y crea el primer archivo:
+       ```bash
+       git init
+       echo "<h1>Hola Mundo</h1>" > index.html
+       ```
+    3. Guarda la primera versión:
+       ```bash
+       git add .
+       git commit -m "Primer commit: Sitio base"
+       ```
+    4. Crea un **repositorio público** en GitHub (sin README ni licencia).
+    5. Conecta tu repositorio local con GitHub y sube los cambios:
+       ```bash
+       git remote add origin https://github.com/TU_USUARIO/git-lab.git
+       git push -u origin main
+       ```
+    6. **Invita a tu compañero:** Ve a *Settings > Collaborators* en GitHub y añade el usuario del Estudiante 2.
+    </Steps>
+  </TabItem>
+  <TabItem label="Estudiante 2" icon="user">
+    **Tú te unirás al proyecto.**
+    
+    <Steps>
+    1. Espera a recibir la invitación en tu correo o notificaciones de GitHub y acéptala.
+    2. Clona el repositorio en tu máquina:
+       ```bash
+       git clone https://github.com/USUARIO_ESTUDIANTE_1/git-lab.git
+       cd git-lab
+       ```
+    </Steps>
+  </TabItem>
+</Tabs>
+
+### Paso 2: El Ciclo de Colaboración
+
+Ahora practicarán cómo añadir cambios y recibir los de su compañero.
+
+<Steps>
+1. **Estudiante 2:** Crea un nuevo archivo `saludo.html` y súbelo.
+   ```bash
+   echo "<h2>Saludo desde estudiante 2</h2>" > saludo.html
+   git add .
+   git commit -m "Agrega saludo"
+   git push origin main
+   ```
+
+2. **Estudiante 1:** Intenta actualizar tu repositorio local para ver los cambios de tu compañero.
+   ```bash
+   git pull origin main
+   ```
+   *¡Ahora deberías ver el archivo `saludo.html` en tu carpeta!*
+
+3. **Estudiante 1:** Haz una modificación en `index.html` y súbela.
+   ```bash
+   # Modifica el archivo index.html agregando una línea
+   git add .
+   git commit -m "Actualización del index"
+   git push origin main
+   ```
+
+4. **Estudiante 2:** Sincroniza tu repositorio para recibir la actualización.
+   ```bash
+   git pull origin main
+   ```
+</Steps>
+
+<aside type="danger">
+**¿Qué pasa si olvido el `git pull`?**
+Si intentas hacer un `push` cuando tu compañero ya ha subido cambios nuevos que tú no tienes, Git rechazará tu subida. La regla de oro es: **Siempre haz `git pull` antes de empezar a trabajar y antes de hacer `git push`.**
+</aside>
+
+---
+
+## 🌿 Nivel 2: Trabajo con Ramas (Feature Branches)
+
+Trabajar directo en `main` es arriesgado y causa conflictos. La forma profesional es usar **ramas**. Cada nueva funcionalidad se desarrolla en su propia rama y luego se fusiona.
+
+### Paso 3: Crear una Rama de Función
+
+<Tabs>
+  <TabItem label="Estudiante 2" icon="user">
+    Vamos a crear una nueva funcionalidad (un formulario) aislada del código principal.
+
+    <Steps>
+    1. Crea una rama llamada `formulario-contacto` y muévete a ella:
+       ```bash
+       git checkout -b formulario-contacto
+       ```
+    2. Crea el archivo `contacto.html`:
+       ```bash
+       echo "<form>Input contacto</form>" > contacto.html
+       ```
+    3. Guarda y sube tu rama a GitHub:
+       ```bash
+       git add .
+       git commit -m "Feature: Formulario de contacto"
+       git push origin formulario-contacto
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Estudiante 1" icon="laptop">
+    Mientras tu compañero trabaja en el formulario, tú puedes seguir en `main` sin que su trabajo incompleto te afecte. Simplemente observa en GitHub cómo aparece la nueva rama.
+  </TabItem>
+</Tabs>
+
+### Paso 4: Fusionar Cambios (Merge)
+
+Una vez la funcionalidad está lista, el líder del proyecto (o el equipo en conjunto) la integra a la rama principal.
+
+<Tabs>
+  <TabItem label="Estudiante 1" icon="laptop">
+    Te encargarás de integrar el trabajo del Estudiante 2.
+
+    <Steps>
+    1. Asegúrate de estar en `main` y tener todo actualizado:
+       ```bash
+       git checkout main
+       git pull origin main
+       ```
+    2. Trae la información de las ramas remotas (opcional pero recomendado):
+       ```bash
+       git fetch origin
+       ```
+    3. Fusiona la rama de tu compañero en `main`:
+       ```bash
+       git merge origin/formulario-contacto
+       ```
+    4. Sube la versión integrada a GitHub:
+       ```bash
+       git push origin main
+       ```
+    </Steps>
+  </TabItem>
+</Tabs>
+
+---
+
+## ✅ Resumen
+
+¡Felicidades! Han completado el flujo de trabajo colaborativo.
+
+| Comando | Acción |
+| :--- | :--- |
+| `git clone [url]` | Descarga el repositorio por primera vez. |
+| `git pull origin main` | Descarga los últimos cambios de la nube a tu PC. |
+| `git push origin main` | Sube tus cambios locales a la nube. |
+| `git checkout -b [rama]` | Crea una nueva rama y se cambia a ella. |
+| `git merge [rama]` | Fusiona una rama secundaria con la actual. |
+
+<aside type="note">
+En proyectos reales, el paso de "Fusión" (Merge) se suele hacer a través de **Pull Requests** en la interfaz web de GitHub, lo que permite revisar el código antes de aceptarlo. ¡Ese será tu próximo desafío!
+</aside>

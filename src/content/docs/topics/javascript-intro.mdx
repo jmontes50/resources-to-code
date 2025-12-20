@@ -1,0 +1,273 @@
+---
+title: Introducción a JavaScript
+description: Aprende los fundamentos de la programación con JavaScript, algoritmos, lógica básica y estructuras de control.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## ¿Qué es JavaScript?
+
+Si imaginas una página web como un cuerpo humano:
+*   **HTML** es el **esqueleto** (estructura y contenido).
+*   **CSS** es la **ropa y el estilo** (apariencia y diseño).
+*   **JavaScript (JS)** es el **cerebro y los músculos** (lógica, comportamiento y movimiento).
+
+JavaScript es el lenguaje de programación que da vida a la web. Es el responsable de que sucedan cosas cuando haces clic en un botón, de cargar datos nuevos sin recargar la página, o de crear juegos en el navegador.
+
+---
+
+## 🧠 ¿Qué es un Algoritmo?
+
+Antes de escribir código, es fundamental entender este concepto. Aunque suena complejo, usas algoritmos todo el tiempo.
+
+> Un algoritmo es una **secuencia de pasos ordenada y finita** para resolver un problema o realizar una tarea.
+
+Piensa en una **receta de cocina**:
+1.  Precalentar el horno a 180°C.
+2.  Mezclar harina y huevos.
+3.  Verter en un molde.
+4.  Hornear por 30 minutos.
+
+Si alteras el orden (horneas antes de mezclar) o saltas un paso, el resultado falla. **Programar es escribir estos pasos en un lenguaje que la computadora entienda.**
+
+---
+
+## 🚀 Cómo comenzar a escribir JS
+
+Para proyectos reales, conectarás JS a tus archivos HTML:
+
+    1. Crea un archivo `index.html` y otro `script.js` en la misma carpeta.
+    2. En tu HTML, antes de cerrar la etiqueta `</body>`, añade:
+       ```html
+       <script src="script.js"></script>
+       ```
+    3. Escribe tu código JS dentro del archivo `script.js` y abre el HTML en tu navegador.
+
+<Aside type="tip">
+  **Consejo Pro:** `console.log()` es tu mejor amigo. Sirve para imprimir mensajes en la consola del navegador y verificar qué está pasando en tu código mientras aprendes.
+</Aside>
+
+---
+
+## 🏗️ Conceptos Básicos
+
+### Variables: Las "Cajas" de Información
+Una variable es un espacio en la memoria donde guardamos datos para usarlos después. Imagina una caja con una etiqueta.
+
+```javascript
+// Guardamos texto (String)
+let nombre = "Juan";
+
+// Guardamos números (Number)
+let edad = 25;
+
+// Guardamos valores de verdad (Boolean)
+let estaAprendiendo = true;
+```
+
+---
+
+## 🚦 Estructuras de Control
+
+El código no siempre se ejecuta en línea recta de arriba a abajo. A veces necesitamos tomar caminos distintos o repetir acciones. Para esto sirven las estructuras de control.
+
+### 1. Condicionales (`if` / `else`)
+Nos permiten tomar decisiones basadas en una condición. Es la lógica del *"Si pasa esto... entonces haz aquello"*.
+
+#### Ejemplo 1: ¿Eres mayor de edad?
+Imagina que estás programando la entrada a un club.
+
+**Pseudo-código (Lógica humana):**
+```text
+SI la edad es mayor o igual a 18:
+    Digo: "Puedes pasar."
+SI NO:
+    Digo: "No puedes pasar, eres menor."
+```
+
+**Código JavaScript:**
+```javascript
+let edad = 20;
+
+if (edad >= 18) {
+  console.log("Puedes pasar. ✅");
+} else {
+  console.log("No puedes pasar. ❌");
+}
+```
+
+#### Ejemplo 2: Validar contraseña
+Vamos a comprobar si el usuario escribió la clave correcta.
+
+**Pseudo-código:**
+```text
+SI la clave ingresada es igual a "secreto123":
+    Digo: "Acceso concedido."
+SI NO:
+    Digo: "Contraseña incorrecta."
+```
+
+**Código JavaScript:**
+```javascript
+let claveIngresada = "12345";
+let claveReal = "secreto123";
+
+if (claveIngresada === claveReal) {
+  console.log("Acceso concedido. 🔓");
+} else {
+  console.log("Contraseña incorrecta. 🔒");
+}
+```
+
+---
+
+### 2. Estructuras Repetitivas (Bucles o Loops)
+Nos permiten repetir un bloque de código varias veces sin tener que escribirlo una y otra vez.
+
+#### Ejemplo 1: Cuenta regresiva para despegue
+Queremos contar del 10 al 1 antes de lanzar un cohete.
+
+**Pseudo-código:**
+```text
+PARA contador desde 10 hasta 1, bajando de 1 en 1:
+    Digo: "Faltan [numero] segundos..."
+Al terminar el bucle, digo: "¡Despegue!"
+```
+
+**Código JavaScript:**
+```javascript
+for (let segundos = 10; segundos > 0; segundos--) {
+  console.log("Faltan " + segundos + " segundos...");
+}
+console.log("¡Despegue! 🚀");
+```
+
+#### Ejemplo 2: Tabla de multiplicar
+Vamos a calcular la tabla del 5 automáticamente.
+
+**Pseudo-código:**
+```text
+PARA numero desde 1 hasta 10, subiendo de 1 en 1:
+    resultado = 5 * numero
+    Digo: "5 por [numero] es igual a [resultado]"
+```
+
+**Código JavaScript:**
+```javascript
+let tablaDel = 5;
+
+for (let i = 1; i <= 10; i++) {
+  let resultado = tablaDel * i;
+  console.log(tablaDel + " x " + i + " = " + resultado);
+}
+```
+
+---
+
+## 💪 Ejercicios Prácticos
+
+¡Es hora de poner a prueba lo aprendido! Intenta resolver estos problemas en tu editor.
+
+### Ejercicio 1: Par o Impar
+Crea una variable con un número cualquiera. Escribe un condicional que diga en la consola si el número es "Par" o "Impar".
+
+**Pseudo-código:**
+```text
+Variable numero = 7
+
+SI numero % 2 es igual a 0:
+    Digo: "Es par"
+SINO:
+    Digo: "Es impar"
+```
+
+### Ejercicio 2: El Portero de la Discoteca
+Crea dos variables: `edad` y `tieneEntrada` (booleano).
+Escribe un condicional que deje pasar a la persona SOLO si es mayor de 18 años Y tiene entrada.
+
+**Pseudo-código:**
+```text
+Variable edad = 20
+Variable tieneEntrada = verdadero
+
+SI edad >= 18 Y tieneEntrada es verdadero:
+    Digo: "Puede pasar"
+SINO:
+    Digo: "No puede pasar"
+```
+
+### Ejercicio 3: Sumando números (Acumulador)
+Usa un bucle `for` para sumar todos los números del 1 al 10 (1+2+3...). Imprime el resultado final.
+
+**Pseudo-código:**
+```text
+Variable sumaTotal = 0
+
+PARA i desde 1 hasta 10:
+    sumaTotal = sumaTotal + i
+
+Digo: "La suma es: " + sumaTotal
+```
+
+### Ejercicio 4: El Semáforo 🚦
+Crea una variable `color` con un valor como "rojo", "amarillo" o "verde".
+Usa condicionales (`if`, `else if`, `else`) para imprimir qué debe hacer el conductor.
+
+**Pseudo-código:**
+```text
+Variable color = "amarillo"
+
+SI color es "rojo":
+    Digo: "¡Alto!"
+SINO SI color es "amarillo":
+    Digo: "Precaución"
+SINO SI color es "verde":
+    Digo: "Avanzar"
+SINO:
+    Digo: "Color desconocido"
+```
+
+### Ejercicio 5: Calculadora de Descuentos 💸
+Crea una variable `precio`. Si el precio es mayor a 100, aplica un descuento del 20% e imprime el nuevo precio. Si no, imprime el precio original.
+
+**Pseudo-código:**
+```text
+Variable precio = 150
+
+SI precio > 100:
+    descuento = precio * 0.2
+    precioFinal = precio - descuento
+    Digo: "Precio con descuento: " + precioFinal
+SINO:
+    Digo: "Precio sin cambios: " + precio
+```
+
+### Ejercicio 6: FizzBuzz Simplificado ⚡
+Este es un clásico de las entrevistas técnicas. Recorre los números del 1 al 20.
+*   Si el número es divisible por 3, imprime "Fizz".
+*   Si no, imprime el número normal.
+
+**Pseudo-código:**
+```text
+PARA i desde 1 hasta 20:
+    SI i % 3 es igual a 0:
+        Digo: "Fizz"
+    SINO:
+        Digo: i
+```
+
+---
+
+## 📚 Documentación y Recursos
+
+Si quieres profundizar, estos son los mejores recursos gratuitos disponibles:
+
+*   **[Eloquent JavaScript](https://www.eloquentjavascript.es/)**: Un libro moderno y profundo sobre programación.
+*   **[JavaScript.info](https://es.javascript.info/)**: El tutorial de JavaScript Moderno, muy detallado.
+*   **[MDN Web Docs - Primeros pasos](https://developer.mozilla.org/es/docs/Learn/JavaScript/First_steps)**: La documentación oficial de Mozilla, esencial para cualquier desarrollador.
+*   **[Learn JavaScript (web.dev)](https://web.dev/learn/javascript)**: Curso estructurado por el equipo de Chrome.
+*   **[Introduction to JavaScript (Dev.to)](https://dev.to/joanayebola/introduction-to-javascript-a-beginners-guide-55n6)**: Una guía amigable para principiantes.
+
+<Aside type="note">
+  A veces necesitarás convertir texto a número (por ejemplo, al recibir datos de un usuario). Para eso existe **[`parseInt()`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/parseInt)**. ¡Échale un ojo!
+</Aside>

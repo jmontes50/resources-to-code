@@ -14,6 +14,8 @@ export default defineConfig({
 					items: [
 						{ label: 'Visual Studio Code', slug: 'topics/vscode' },
 						{ label: 'Técnicas para aprender a programar', slug: 'topics/learning' },
+						{ label: 'Introducción a JavaScript', slug: 'topics/javascript-intro' },
+						{ label: 'Laboratorio Git', slug: 'topics/git-collaborative' },
 					],
 				},
 			],
